@@ -1,0 +1,2 @@
+# astrbot_plugin_jm
+适配于Astrbot的JM漫画下载插件
