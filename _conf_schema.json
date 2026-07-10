@@ -1,0 +1,85 @@
+{
+  "client_impl": {
+    "description": "JM 客户端类型",
+    "hint": "api 使用移动端接口，通常更适合规避网页端 403；html 使用网页端域名。",
+    "type": "string",
+    "options": [
+      "api",
+      "html"
+    ],
+    "default": "api"
+  },
+  "domain_html": {
+    "description": "JM 网页端域名列表",
+    "hint": "按顺序重试，例如 18comic.vip、18comic.org。域名失效时可在这里替换。",
+    "type": "list",
+    "default": [
+      "18comic.vip",
+      "18comic.org"
+    ]
+  },
+  "proxy": {
+    "description": "代理地址",
+    "hint": "留空时使用系统代理。示例：http://127.0.0.1:7890",
+    "type": "string",
+    "default": ""
+  },
+  "avs_cookie": {
+    "description": "18comic AVS Cookie",
+    "hint": "部分内容需要登录后访问，只填写 AVS 值；留空表示未登录访问。",
+    "type": "string",
+    "invisible": true,
+    "default": ""
+  },
+  "retry_times": {
+    "description": "请求失败重试次数",
+    "hint": "单个域名失败后会重试，失败次数达到上限后尝试下一个域名。",
+    "type": "int",
+    "slider": {
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "default": 5
+  },
+  "image_threads": {
+    "description": "图片下载并发数",
+    "hint": "较大速度更快，但更容易触发访问限制。",
+    "type": "int",
+    "slider": {
+      "min": 1,
+      "max": 30,
+      "step": 1
+    },
+    "default": 8
+  },
+  "photo_threads": {
+    "description": "章节下载并发数",
+    "hint": "较大速度更快，但更容易触发访问限制。",
+    "type": "int",
+    "slider": {
+      "min": 1,
+      "max": 16,
+      "step": 1
+    },
+    "default": 4
+  },
+  "cleanup_after_send": {
+    "description": "发送后清理临时文件",
+    "hint": "开启后会删除下载目录和压缩包，避免占用磁盘空间。",
+    "type": "bool",
+    "default": true
+  },
+  "album_id_blacklist": {
+    "description": "漫画编号黑名单",
+    "hint": "命中任一漫画编号时直接跳过下载，不会请求 JM 网页端。例如填写 350234。",
+    "type": "list",
+    "default": []
+  },
+  "tag_blacklist": {
+    "description": "辅助 TAG 黑名单",
+    "hint": "仅通过移动端 API 获取 TAG，可能不完整。建议与漫画编号黑名单配合使用",
+    "type": "list",
+    "default": []
+  }
+}
