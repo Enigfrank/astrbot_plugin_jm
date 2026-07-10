@@ -3,4 +3,4 @@ display_name: JM 漫画下载
 desc: 使用 /jm <漫画编号> 下载 JM 漫画，生成随机密码加密压缩包并发送到当前会话
 version: v1.0.0
 author: Enigfrank
-repo: ""
+repo: "https://github.com/Enigfrank/astrbot_plugin_jm"
