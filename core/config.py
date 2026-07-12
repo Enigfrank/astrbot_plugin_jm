@@ -86,6 +86,7 @@ class PluginConfig:
     image_threads: int = 8
     photo_threads: int = 4
     cleanup_after_send: bool = True
+    max_concurrent_downloads: int = 1
     album_id_blacklist: tuple[str, ...] = ()
     tag_blacklist: tuple[str, ...] = ()
 
@@ -117,6 +118,10 @@ class PluginConfig:
             ),
             cleanup_after_send=bool(
                 _get_config_value(config, "cleanup_after_send", True)
+            ),
+            max_concurrent_downloads=_normalize_positive_int(
+                _get_config_value(config, "max_concurrent_downloads", 1),
+                1,
             ),
             album_id_blacklist=_normalize_album_id_list(
                 _get_config_value(config, "album_id_blacklist", [])

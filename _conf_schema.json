@@ -70,6 +70,17 @@
     "type": "bool",
     "default": true
   },
+  "max_concurrent_downloads": {
+    "description": "同时下载任务数",
+    "hint": "全局并发上限。建议保持为 1，数值过高更容易触发访问限制并占用大量磁盘和网络资源。",
+    "type": "int",
+    "slider": {
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "default": 1
+  },
   "album_id_blacklist": {
     "description": "漫画编号黑名单",
     "hint": "命中任一漫画编号时直接跳过下载，不会请求 JM 网页端。例如填写 350234。",
